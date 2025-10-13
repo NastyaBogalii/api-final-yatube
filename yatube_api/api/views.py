@@ -31,7 +31,7 @@ class CommentViewSet(viewsets.ModelViewSet):
     def get_post(self):
         post = get_object_or_404(Post, pk=self.kwargs['post_id'])
         return post
-    
+
     def get_queryset(self):
         return (self.get_post()).comments.all()
 
