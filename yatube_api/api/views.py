@@ -28,14 +28,17 @@ class CommentViewSet(viewsets.ModelViewSet):
     serializer_class = CommentSerializer
     permission_classes = [IsAuthenticated, IsAuthorOrReadOnly]
 
+    def get_post(self):
+      post = get_object_or_404(Post, pk=self.kwargs['post_id'])
+      return post
+
     def get_queryset(self):
-        self.post = get_object_or_404(Post, pk=self.kwargs['post_id'])
-        return self.post.comments.all()
+        return (self.get_post()).comments.all()
 
     def perform_create(self, serializer):
         serializer.save(
             author=self.request.user,
-            post=self.post)
+            post=self.get_post())
 
 
 class FollowViewSet(viewsets.ModelViewSet):
