@@ -34,7 +34,7 @@ class CommentViewSet(viewsets.ModelViewSet):
         return post
 
     def get_queryset(self):
-        return self.get_post().comments.all()
+        return (self.get_post()).comments.all()
 
     def perform_create(self, serializer):
         serializer.save(
@@ -50,7 +50,7 @@ class FollowViewSet(viewsets.ModelViewSet):
     search_fields = ('user__username', 'following__username')
 
     def get_queryset(self):
-        return self.request.user.followers.all()
+        return (self.request.user).followers.all()
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
