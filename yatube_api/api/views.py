@@ -13,7 +13,6 @@ from api.serializers import (
 class GroupViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = GroupSerializer
     queryset = Group.objects.all()
-    permission_classes = [IsAuthenticated]
 
 
 class PostViewSet(viewsets.ModelViewSet):
@@ -31,7 +30,8 @@ class CommentViewSet(viewsets.ModelViewSet):
     permission_classes = [IsAuthorOrReadOnly]
 
     def get_post(self):
-        return get_object_or_404(Post, pk=self.kwargs['post_id'])
+        post = get_object_or_404(Post, pk=self.kwargs['post_id'])
+        return post
 
     def get_queryset(self):
         return self.get_post().comments.all()
